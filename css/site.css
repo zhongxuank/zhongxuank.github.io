@@ -123,3 +123,18 @@ a.frame:hover{color:#ebede4}
 a.frame.fail{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:.6rem;padding:1.5rem}
 a.frame.fail .msg{font-family:var(--serif);font-size:1.5rem;line-height:1.1}
 a.frame.fail .open{font-weight:600;text-decoration:underline;text-underline-offset:.2em}
+
+/* projects page */
+.proj-intro{padding-bottom:clamp(1.5rem,4vw,2.5rem)}
+.projects{padding-bottom:clamp(3rem,8vw,6rem);max-width:70rem}
+.proj-empty{color:var(--muted);margin:0}
+.proj-empty:has(+ .plist li){display:none}
+.plist{list-style:none;margin:0;padding:0}
+.project{display:grid;gap:.4rem 2rem;padding:1.5rem 0;border-top:1px solid color-mix(in srgb,var(--ink) 28%,transparent)}
+.project:last-child{border-bottom:1px solid color-mix(in srgb,var(--ink) 28%,transparent)}
+@media(min-width:48rem){.project{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}.project .ptitle{grid-row:span 3}}
+.ptitle{font-family:var(--serif);font-weight:500;font-size:clamp(1.7rem,4.2vw,2.4rem);line-height:1.05;letter-spacing:-.01em;margin:0}
+.pmeta{color:var(--muted);margin:0;font-size:.95rem}
+.pdesc{margin:0;max-width:38rem}
+.plinks{display:flex;flex-wrap:wrap;gap:0 1.5rem;margin:0}
+.plinks a{display:inline-block;padding:.5rem 0;min-height:44px;font-weight:600;color:var(--accent)}
