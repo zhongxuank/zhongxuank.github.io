@@ -34,7 +34,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Jost,system-ui
 h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;margin:0;line-height:.95;letter-spacing:-.01em}
 h2{font-size:clamp(40px,7vw,64px);color:var(--acc)}
 h2 .script{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;font-size:1em;color:var(--ink);margin-left:.04em}
-p{margin:0 0 10px;max-width:60ch}
+p{margin:0 0 10px}
 /* hero */
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,4vw,48px);align-items:center;position:relative}
 .name{font-size:clamp(88px,17vw,190px);color:var(--acc);margin-top:10px}
@@ -103,7 +103,7 @@ p{margin:0 0 10px;max-width:60ch}
 .b1{background:var(--ink);color:var(--bg)!important}.b2{background:var(--sup)}.b3{background:repeating-linear-gradient(45deg,var(--acc) 0 7px,color-mix(in srgb,var(--acc) 75%,var(--bg)) 7px 14px)}
 .legend{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--mute)}
 .legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
-.quote{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(22px,3.4vw,28px);line-height:1.3;max-width:36ch;margin:0}
+.quote{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(22px,3.4vw,28px);line-height:1.35;margin:0}
 /* contact */
 .contact{background:var(--acc);color:var(--onacc)}
 .contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 40px;align-items:center}
@@ -165,7 +165,7 @@ p{margin:0 0 10px;max-width:60ch}
   </div>
   <div class="groups" id="groups"></div>
   <div style="margin-top:clamp(30px,5vw,52px)"><span class="label">Weekend minimum</span>
-  <p>The least I take for a weekend, across workshops and privates. Each day of leave I need to take adds <span id="leaveAdd">S$200</span>.</p>
+  <p>This is my minimum contract amount for a weekend of workshops and privates. It assumes I can attend without taking annual leave from work, which means flying in on Friday night and back on Monday morning. Leave is limited, so each day of leave I need adds <span id="leaveAdd">S$200</span> to the minimum.</p>
   <div class="tiers" id="tiers"></div></div>
 </div></section>
 
@@ -190,7 +190,7 @@ p{margin:0 0 10px;max-width:60ch}
 <script>
 {
 const R=1.296;
-const G=[{"label": "Teaching", "rows": [["Workshop slot, with a partner", "Per teacher. 60 to 90 min, and longer slots are welcome.", 150, "", ""], ["Workshop slot, teaching solo", "60 to 90 min", 200, "", ""], ["Bootcamp", "Per teacher. Up to 3 hours.", 350, "", ""]]}, {"label": "Also available", "rows": [["Private lessons, 60 min", "Booked in my free slots during the event", 100, "", ""], ["DJ workshop", "1 hour", 100, "", ""]]}];
+const G=[{"label": "Teaching", "rows": [["Workshop slot, with a partner", "Per teacher. 60 to 90 min.", 150, "", ""], ["Workshop slot, teaching solo", "60 to 90 min", 200, "", ""], ["Bootcamp, up to 3 hours", "Per teacher, per 3-hour session. A bootcamp over 2 days is charged as 2 sessions.", 350, "", ""]]}, {"label": "Also available", "rows": [["Private lessons, 60 min", "Booked in my free slots during the event", 100, "", ""], ["DJ workshop", "1 hour", 100, "", ""]]}];
 const EXTRA=f=>{const t=[[f(600),"No leave needed","main"],[f(800),"With 1 day of leave",""],[f(1000),"With 2 days of leave",""]];
 document.getElementById("leaveAdd").textContent=f(200);document.getElementById("tiers").innerHTML=t.map(x=>`<div class="tier ${x[2]}"><div class="big">${x[0]}</div><span>${x[1]}</span></div>`).join("");};
 let cur="sgd";
