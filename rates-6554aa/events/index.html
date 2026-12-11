@@ -191,14 +191,14 @@ p{margin:0 0 10px}
 {
 const R=1.296;
 const G=[{"label": "Teaching", "rows": [["Workshop slot, with a partner", "Per teacher. 60 to 90 min.", 150, "", ""], ["Workshop slot, teaching solo", "60 to 90 min", 200, "", ""], ["Bootcamp, up to 3 hours", "Per teacher, per 3-hour session. A bootcamp over 2 days is charged as 2 sessions.", 350, "", ""]]}, {"label": "Also available", "rows": [["Private lessons, 60 min", "Booked in my free slots during the event", 100, "", ""], ["DJ workshop", "1 hour", 100, "", ""]]}];
-const EXTRA=f=>{const t=[[f(600),"No leave needed","main"],[f(800),"With 1 day of leave",""],[f(1000),"With 2 days of leave",""]];
+const EXTRA=(f0,c)=>{const U={600:480,200:160,800:640,1000:800};const f=v=>c==="usd"&&U[v]?"US$"+U[v]:f0(v);const t=[[f(600),"No leave needed","main"],[f(800),"With 1 day of leave",""],[f(1000),"With 2 days of leave",""]];
 document.getElementById("leaveAdd").textContent=f(200);document.getElementById("tiers").innerHTML=t.map(x=>`<div class="tier ${x[2]}"><div class="big">${x[0]}</div><span>${x[1]}</span></div>`).join("");};
 let cur="sgd";
 const fmt=v=>cur==="sgd"?"S$"+v.toLocaleString("en"):"US$"+(5*Math.ceil(v/R/5)).toLocaleString("en");
 const money=s=>s.replace(/\{(\d+)\}/g,(m,v)=>fmt(+v));
 const draw=()=>{
  document.getElementById("groups").innerHTML=G.map(g=>`<div><span class="label">${g.label}</span>${g.rows.map(r=>`<div class="row"><span class="what">${r[0]}${r[3]?`<span class="badge">${r[3]}</span>`:""}</span><span class="dots"></span><span class="amt">${typeof r[2]==="number"?fmt(r[2]):r[2]}${r[4]?`<em>${r[4]}</em>`:""}</span>${r[1]?`<small>${money(r[1])}</small>`:""}</div>`).join("")}${g.note?`<p class="note">${money(g.note)}</p>`:""}</div>`).join("");
- EXTRA(fmt);
+ EXTRA(fmt,cur);
 };
 const set=c=>{cur=c;document.getElementById("c-sgd").setAttribute("aria-pressed",c==="sgd");document.getElementById("c-usd").setAttribute("aria-pressed",c==="usd");draw();try{localStorage.setItem("cur",c)}catch(e){}};
 document.getElementById("c-sgd").addEventListener("click",()=>set("sgd"));
