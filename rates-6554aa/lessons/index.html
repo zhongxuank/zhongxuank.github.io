@@ -194,8 +194,8 @@ let cur="sgd";
 const fmt=v=>cur==="sgd"?"S$"+v.toLocaleString("en"):"US$"+(5*Math.ceil(v/R/5)).toLocaleString("en");
 const money=s=>s.replace(/\{(\d+)\}/g,(m,v)=>fmt(+v));
 const draw=()=>{
- document.getElementById("groups").innerHTML=G.map(g=>`<div><span class="label">${g.label}</span>${g.rows.map(r=>`<div class="row"><span class="what">${r[0]}${r[3]?`<span class="badge">${r[3]}</span>`:""}</span><span class="dots"></span><span class="amt">${typeof r[2]==="number"?fmt(r[2]):r[2]}${r[4]?`<em>${r[4]}</em>`:""}</span>${r[1]?`<small>${money(r[1])}</small>`:""}</div>`).join("")}${g.note?`<p class="note">${money(g.note)}</p>`:""}</div>`).join("");
- EXTRA(fmt);
+ document.getElementById("groups").innerHTML=G.map(g=>`<div><span class="label">${g.label}</span>${g.rows.map(r=>`<div class="row"><span class="what">${r[0]}${r[3]?`<span class="badge">${r[3]}</span>`:""}</span><span class="dots"></span><span class="amt">${typeof r[2]==="number"?(cur==="usd"&&r[5]?"US$"+r[5]:fmt(r[2])):r[2]}${r[4]?`<em>${r[4]}</em>`:""}</span>${r[1]?`<small>${money(r[1])}</small>`:""}</div>`).join("")}${g.note?`<p class="note">${money(g.note)}</p>`:""}</div>`).join("");
+ EXTRA(fmt,cur);
 };
 const set=c=>{cur=c;document.getElementById("c-sgd").setAttribute("aria-pressed",c==="sgd");document.getElementById("c-usd").setAttribute("aria-pressed",c==="usd");draw();try{localStorage.setItem("cur",c)}catch(e){}};
 document.getElementById("c-sgd").addEventListener("click",()=>set("sgd"));
