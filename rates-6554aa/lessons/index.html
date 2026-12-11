@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Private lessons and video reviews</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, editorial: a dancer's printed one-sheet, warm and personal
+   IDEA a magazine-style pro sheet, like the examples Xuan sent
+   PICTURE his dance photo in an arch, a green sun behind it, his name set huge
+   COLOUR cream ground, forest green lead, saddle brown support, espresso ink (swap in :root)
+   TYPE Cormorant Garamond display + Great Vibes script accent + Jost text
+   LAYOUT name left, photo right; hello band; rate card with dotted leaders; contact band */
+:root{color-scheme:light dark;
+--bg:light-dark(#f3eee4,#14170f);
+--panel:light-dark(#e6dccb,#1f2318);
+--ink:light-dark(#2b2019,#efe8da);
+--mute:light-dark(#6b5e52,#b3ab9b);
+--acc:light-dark(#35573b,#93b58c);
+--sup:light-dark(#8a5a36,#c79163);
+--line:light-dark(#d3c6b2,#343a2b);
+--onacc:#fbf4ec}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,5vw,64px);padding-left:max(5vw,18px);padding-right:max(5vw,18px)}
+.wrap{max-width:1000px;margin:0 auto}
+.serif{font-family:"Cormorant Garamond",Georgia,serif}
+.script{font-family:"Great Vibes",cursive;font-weight:400}
+.eyebrow{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);font-weight:500}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;margin:0;line-height:.95;letter-spacing:-.01em}
+h2{font-size:clamp(40px,7vw,64px);color:var(--acc)}
+h2 .script{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;font-size:1em;color:var(--ink);margin-left:.04em}
+p{margin:0 0 10px;max-width:60ch}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,4vw,48px);align-items:center;position:relative}
+.name{font-size:clamp(88px,17vw,190px);color:var(--acc);margin-top:10px}
+.tag{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(28px,4.4vw,40px);color:var(--ink);line-height:1.1;margin:6px 0 18px;display:block}
+.rule{height:1px;background:var(--acc);width:min(320px,80%);margin:4px 0 18px;opacity:.6}
+.lede{font-size:17px;color:var(--mute);max-width:34ch}
+.art{position:relative;aspect-ratio:4/5;max-height:620px;width:100%}
+.sun{position:absolute;width:78%;aspect-ratio:1;border-radius:50%;background:var(--acc);right:-6%;top:-4%;opacity:.92}
+.arch{position:absolute;inset:8% 6% 0 4%;border-radius:999px 999px 18px 18px;overflow:hidden;box-shadow:0 18px 40px -24px rgba(0,0,0,.45);background:var(--panel)}
+.arch img{width:100%;height:100%;object-fit:cover;display:block}
+.seal{position:absolute;left:-2%;bottom:6%;width:112px;height:112px;color:var(--ink)}
+.seal text{font:500 11px Jost,sans-serif;letter-spacing:.28em;fill:currentColor}
+/* hello */
+.hello{background:var(--panel)}
+.hello .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,4vw,40px);align-items:center}
+.me{width:clamp(110px,18vw,170px);aspect-ratio:1;border-radius:50%;object-fit:cover;border:4px solid var(--bg)}
+.hello h3{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(30px,5vw,44px);margin:0 0 8px;line-height:1}
+.hello h3 b{color:var(--acc);font-weight:600}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;padding:0;list-style:none}
+.facts li{border:1px solid var(--acc);color:var(--acc);border-radius:999px;padding:4px 12px;font-size:14px;margin:0}
+.full{color:var(--mute);letter-spacing:.06em;font-size:14px;margin-top:-4px}
+.creds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:14px 32px;margin-top:16px}
+.creds .label{font-size:12px;padding:4px 10px;margin-bottom:6px}
+.res{list-style:none;margin:0;padding:0}
+.res li{display:grid;grid-template-columns:2.6em minmax(0,1fr);gap:6px;padding:5px 0;border-bottom:1px solid var(--line);margin:0;font-size:15.5px}
+.res li:last-child{border-bottom:0}
+.res b{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:19px;line-height:1.2;color:var(--acc)}
+.blank{border:1px dashed var(--mute);border-radius:10px;padding:10px 14px;color:var(--mute);font-size:15px;margin-top:10px;max-width:60ch}
+/* rate card */
+.ratehead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-bottom:8px}
+.toggle{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;gap:3px;background:var(--bg)}
+.toggle button{font:500 15px Jost,sans-serif;letter-spacing:.06em;border:0;background:transparent;color:var(--ink);padding:10px 18px;border-radius:999px;cursor:pointer;min-height:44px}
+.toggle button[aria-pressed=true]{background:var(--acc);color:var(--onacc)}
+.toggle button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22em),1fr));gap:clamp(22px,4vw,44px) clamp(24px,5vw,56px);margin-top:22px}
+.label{display:inline-block;border:1.5px solid var(--ink);padding:5px 14px;font-size:14px;letter-spacing:.18em;text-transform:uppercase;font-weight:500;margin-bottom:10px}
+.row{display:grid;grid-template-columns:auto minmax(12px,1fr) auto;align-items:end;gap:10px;padding:10px 0}
+.row .what{font-size:18px;line-height:1.3}
+.row .dots{border-bottom:2px dotted var(--mute);opacity:.6;margin-bottom:7px}
+.row .amt{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:26px;line-height:1;white-space:nowrap;color:var(--acc);text-align:right}
+.row .amt em{display:block;font:400 13px Jost,sans-serif;color:var(--mute);font-style:normal;margin-top:3px}
+.row small{grid-column:1/-1;color:var(--mute);font-size:14.5px;line-height:1.45;margin-top:-4px}
+.badge{display:inline-block;background:var(--sup);color:var(--onacc);font-size:12px;letter-spacing:.08em;padding:2px 9px;border-radius:999px;margin-left:8px;vertical-align:3px}
+.note{font-size:14.5px;color:var(--mute);margin-top:6px}
+/* icon lists */
+.icons{display:grid;gap:14px;margin:12px 0 0;padding:0;list-style:none}
+.icons li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center;margin:0}
+.ic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--sup);color:var(--onacc)}
+.icons li:nth-child(even) .ic{background:var(--acc)}
+.icons .ic{color:var(--onacc)}
+.ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.icons b{display:block;letter-spacing:.14em;text-transform:uppercase;font-size:14px;font-weight:500;color:var(--acc)}
+.icons span{color:var(--mute);font-size:15px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19em),1fr));gap:28px clamp(24px,5vw,56px)}
+.two h3{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(30px,5vw,40px);margin:0;line-height:1;color:var(--ink)}
+/* minimum */
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12em),1fr));gap:12px;margin-top:16px}
+.tier{border-radius:18px;padding:18px;background:var(--panel)}
+.tier.main{background:var(--acc);color:var(--onacc)}
+.tier .big{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(36px,6vw,48px);line-height:1;white-space:nowrap}
+.tier span{font-size:15px}
+.tier.two .big{white-space:normal;font-size:clamp(30px,4.4vw,40px)}
+.tier.two .big{text-wrap:balance}
+.bar{display:flex;height:44px;border-radius:999px;overflow:hidden;margin:10px 0 8px;font-size:14px;font-weight:500}
+.bar div{display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;padding:0 6px;color:var(--onacc)}
+.b1{background:var(--ink);color:var(--bg)!important}.b2{background:var(--sup)}.b3{background:repeating-linear-gradient(45deg,var(--acc) 0 7px,color-mix(in srgb,var(--acc) 75%,var(--bg)) 7px 14px)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--mute)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.quote{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(22px,3.4vw,28px);line-height:1.3;max-width:36ch;margin:0}
+/* contact */
+.contact{background:var(--acc);color:var(--onacc)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 40px;align-items:center}
+.contact h2{color:var(--onacc)}
+.contact h2 .script{color:var(--onacc);opacity:.9}
+.contact .blank{border-color:rgba(251,244,236,.6);color:var(--onacc)}
+.links{list-style:none;margin:10px 0 0;padding:0}
+.links li{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px solid rgba(251,244,236,.25);margin:0;align-items:baseline}
+.links li:last-child{border-bottom:0}
+.links span{font-size:13px;letter-spacing:.16em;text-transform:uppercase;opacity:.8}
+.links a{color:var(--onacc);font-size:18px;text-decoration:none;overflow-wrap:anywhere;min-height:28px}
+.links a:hover,.links a:focus-visible{text-decoration:underline}
+.contact .eyebrow{color:var(--onacc);opacity:.85}
+@media(max-width:700px){
+ .hero{grid-template-columns:minmax(0,1fr)}
+ .art{order:-1;max-height:none;aspect-ratio:1/1.05}
+ .name{margin-top:0}
+ .hello .wrap{grid-template-columns:minmax(0,1fr);justify-items:start}
+ .contact .wrap{grid-template-columns:minmax(0,1fr)}
+ .seal{width:92px;height:92px}
+ .sun{right:0}
+}
+@media(prefers-reduced-motion:no-preference){.seal svg{animation:spin 40s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}}
+</style>
+</head>
+<body>
+<section class="band"><div class="wrap hero">
+  <div>
+    <span class="eyebrow">West Coast Swing · Singapore</span>
+    <h1 class="name">Xuan</h1>
+    <span class="script tag">Private lessons & video reviews</span>
+    <div class="rule"></div>
+    <p class="lede">One-to-one coaching for social dancers and competitors, in the studio or through your videos.</p>
+  </div>
+  <div class="art">
+    <div class="sun"></div>
+    <div class="arch"><img src="hero.jpg" alt="Xuan laughing mid-dance with a partner at a social competition" style="object-position:28% 40%"></div>
+    <div class="seal"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="c" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs><circle cx="60" cy="60" r="56" fill="var(--bg)"/><text><textPath href="#c">ALL-STAR · WEST COAST SWING ·</textPath></text><path d="M60 48l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="var(--acc)"/></svg></div>
+  </div>
+</div></section>
+
+<section class="band hello"><div class="wrap">
+  <img class="me" src="me.jpg" alt="Portrait of Xuan">
+  <div>
+    <h3>Hello, I'm <b>Xuan</b></h3>
+    <p class="full">Zhong Xuan Khwa · WSDC #21169</p>
+    <p>I'm a West Coast Swing dancer with over 6 years of experience, and I now compete in the All-Star division. I've taught at Ziggyfeet, Singapore, for 3 years, up to Level 4 classes.</p><p>My teaching focuses on strong fundamentals and a clear understanding of core technique, so my students have the freedom to enjoy themselves in the dance. I believe competition is a great way to structure your learning, and that growth comes in many forms.</p>
+    <div class="creds">
+      <div><span class="label">2026 Advanced results</span><ul class="res"><li><b>1st</b>Asia Open</li><li><b>1st</b>Spooky Westie Weekend</li><li><b>2nd</b>MY Swing</li><li><b>2nd</b>Wild Wild Westie</li></ul></div>
+      <div><span class="label">Training</span><ul class="res"><li><b>✓</b>Royston Method Teacher's Training</li><li><b>✓</b>EyePower Judges Training</li></ul></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="ratehead">
+    <h2 class="serif">Rate <span class="script">card</span></h2>
+    <div class="toggle" role="group" aria-label="Currency"><button type="button" id="c-sgd" aria-pressed="true">SGD</button><button type="button" id="c-usd" aria-pressed="false">USD</button></div>
+  </div>
+  <div class="groups" id="groups"></div>
+  
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap two"><div><h3>How a video review works</h3><ul class="icons"><li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-3-6z"/></svg></span><div><b>Send</b><span>Your videos, plus one line on what you want feedback on.</span></div></li><li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><div><b>I watch</b><span>Then send notes or a recorded breakdown.</span></div></li><li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h4l10-10-4-4L4 14z"/><path d="M13 5l4 4"/></svg></span><div><b>You practise</b><span>Clear fixes and drills to take to your next social.</span></div></li></ul></div><div><h3>Good to know</h3><ul class="icons"><li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v5M12 16v5M3 12h5M16 12h5M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3"/></svg></span><div><b>24-hour notice</b><span>Cancel or move a lesson at least a day ahead, or it counts as taught.</span></div></li><li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10l2 2 4-4M9 16h6"/></svg></span><div><b>Paid upfront</b><span>Packs and video reviews are paid before we start.</span></div></li></ul></div></div></section>
+
+<section class="band contact"><div class="wrap">
+  <div>
+    <span class="eyebrow">Book a lesson or review</span>
+    <h2 class="serif">Let's <span class="script">dance</span></h2>
+  </div>
+  <div>
+    <p>Message me with what you'd like to work on and a few times that suit you.</p>
+    <ul class="links">
+      <li><span>WhatsApp</span><a href="https://wa.me/6596963373">+65 9696 3373</a></li>
+      <li><span>Telegram</span><a href="https://t.me/zhongxuank">@zhongxuank</a></li>
+      <li><span>Instagram</span><a href="https://www.instagram.com/zhongxuan.k/">@zhongxuan.k</a></li>
+      <li><span>Email</span><a href="mailto:zhongxuank@gmail.com">zhongxuank@gmail.com</a></li>
+    </ul>
+  </div>
+</div></section>
+
+<script>
+{
+const R=1.296;
+const G=[{"label": "Private lessons", "rows": [["Single lesson, 60 min", "", 100, "", ""], ["Single lesson, 45 min", "Good for a first lesson or a quick tune-up", 80, "", ""], ["Small group, 60 min", "Per person. Bring 2 or more friends, minimum 3 people.", 40, "", ""]], "note": "Studio fee is paid on top, at the studio's rate. At Rhythm Room it's {10} an hour."}, {"label": "Lesson packs", "rows": [["5 lessons, 60 min each", "", 475, "", ""], ["10 lessons, 60 min each", "", 900, "", ""]], "note": "Packs are paid upfront and can't be refunded."}, {"label": "Video reviews", "rows": [["Quick review", "1 to 2 videos. Written or voice notes, back within 3 days.", 20, "", ""], ["Deep review", "Up to 3 videos. A recorded breakdown of your dancing, with fixes and drills.", 60, "", ""], ["Live video call", "30 min on a call, going through your video together.", 45, "", ""]], "note": "Taking regular privates with me? Ask about quick reviews between lessons."}];
+const EXTRA=()=>{};
+let cur="sgd";
+const fmt=v=>cur==="sgd"?"S$"+v.toLocaleString("en"):"US$"+(5*Math.ceil(v/R/5)).toLocaleString("en");
+const money=s=>s.replace(/\{(\d+)\}/g,(m,v)=>fmt(+v));
+const draw=()=>{
+ document.getElementById("groups").innerHTML=G.map(g=>`<div><span class="label">${g.label}</span>${g.rows.map(r=>`<div class="row"><span class="what">${r[0]}${r[3]?`<span class="badge">${r[3]}</span>`:""}</span><span class="dots"></span><span class="amt">${typeof r[2]==="number"?fmt(r[2]):r[2]}${r[4]?`<em>${r[4]}</em>`:""}</span>${r[1]?`<small>${money(r[1])}</small>`:""}</div>`).join("")}${g.note?`<p class="note">${money(g.note)}</p>`:""}</div>`).join("");
+ EXTRA(fmt);
+};
+const set=c=>{cur=c;document.getElementById("c-sgd").setAttribute("aria-pressed",c==="sgd");document.getElementById("c-usd").setAttribute("aria-pressed",c==="usd");draw();try{localStorage.setItem("cur",c)}catch(e){}};
+document.getElementById("c-sgd").addEventListener("click",()=>set("sgd"));
+document.getElementById("c-usd").addEventListener("click",()=>set("usd"));
+let saved="sgd";try{saved=localStorage.getItem("cur")||"sgd"}catch(e){}
+set(saved==="usd"?"usd":"sgd");
+}
+</script>
+</body>
+</html>
